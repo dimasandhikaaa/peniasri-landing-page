@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENI ASRI - Toko Swalayan</title>
+
+  <!-- Tailwind v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Config -->
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            montserrat: ["Montserrat", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Fade-in Scroll Animation -->
+  <style>
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-montserrat">
+
+<!-- NAVBAR -->
+<nav class="backdrop-blur-lg bg-white/40 dark:bg-gray-800/40 fixed w-full z-30 top-0 shadow-lg">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="flex justify-between items-center h-16">
+      
+      <span class="font-extrabold text-green-700 dark:text-green-600 text-xl">
+        PENI ASRI SWALAYAN
+      </span>
+
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#hero" class="hover:text-green-600 dark:hover:text-green-400 font-medium">Home</a>
+        <a href="#promo" class="hover:text-green-600 dark:hover:text-green-400 font-medium">Promo</a>
+        <a href="#tentang-kami" class="hover:text-green-600 dark:hover:text-green-400 font-medium">Tentang Kami</a>
+        <a href="#info" class="hover:text-green-600 dark:hover:text-green-400 font-medium">Lokasi</a>
+
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700 hover:scale-110 transition">
+          <svg id="icon-sun" class="w-5 h-5 text-yellow-400 hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 15a5 5 0 100-10 5 5 0 000 10z" />
+          </svg>
+          <svg id="icon-moon" class="w-5 h-5 text-gray-800 dark:text-gray-200 hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+          </svg>
+        </button>
+
+        <a href="https://wa.me/628886528328"
+           class="text-white bg-gradient-to-r from-green-500 to-green-700 px-5 py-2 rounded-full shadow hover:scale-105 transition font-semibold">Belanja via WhatsApp</a>
+      </div>
+
+      <button id="menu-toggle" class="md:hidden p-2 text-gray-800 dark:text-gray-200">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden flex-col px-4 pb-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border-b dark:border-gray-700 space-y-2">
+    <a href="#hero" class="py-2 hover:text-green-600 dark:hover:text-green-400 font-medium">Home</a>
+    <a href="#promo" class="py-2 hover:text-green-600 dark:hover:text-green-400 font-medium">Promo</a>
+    <a href="#tentang-kami" class="py-2 hover:text-green-600 dark:hover:text-green-400 font-medium">Tentang Kami</a>
+    <a href="#info" class="py-2 hover:text-green-600 dark:hover:text-green-400 font-medium">Lokasi</a>
+
+  </div>
+</nav>
+
+<div class="h-16"></div>
+
+<!-- DARK MODE SCRIPT -->
+<script>
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeToggleMobile = document.getElementById("theme-toggle-mobile");
+  const iconSun = document.getElementById("icon-sun");
+  const iconMoon = document.getElementById("icon-moon");
+  const html = document.documentElement;
+
+  function setDarkMode(isDark) {
+    if (isDark) {
+      html.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+      iconMoon.classList.add("hidden");
+      iconSun.classList.remove("hidden");
+    } else {
+      html.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+      iconSun.classList.add("hidden");
+      iconMoon.classList.remove("hidden");
+    }
+  }
+
+  const savedTheme = localStorage.getItem("theme");
+  setDarkMode(savedTheme === "dark");
+
+  themeToggle.addEventListener("click", () => {
+    setDarkMode(!html.classList.contains("dark"));
+  });
+
+  themeToggleMobile.addEventListener("click", () => {
+    setDarkMode(!html.classList.contains("dark"));
+  });
+</script>
+
+<!-- HERO SECTION -->
+<section id="hero" class="relative min-h-[65vh] md:min-h-screen flex items-center justify-center px-4 py-20 overflow-hidden">
+
+  <div class="absolute inset-0">
+    <img id="slider-img-1"
+         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-in-out"
+         alt="Slide">
+
+    <img id="slider-img-2"
+         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-in-out"
+         alt="Slide">
+
+    <div class="absolute inset-0 bg-gradient-to-br from-green-900/70 via-green-700/40 to-green-200/30"></div>
+  </div>
+
+  <div class="relative z-10 max-w-3xl mx-auto text-center text-white fade-in">
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-xl">
+      TANPA ANTRI, TANPA REPOT!
+    </h1>
+
+    <p class="mt-4 text-lg md:text-2xl font-medium drop-shadow-lg">
+      Belanja kebutuhan harian kini lebih mudah, cepat, dan nyaman langsung dari rumah Anda.
+    </p>
+
+    <a href="#daftar"
+       class="inline-block mt-8 bg-gradient-to-r from-green-400 to-green-600 px-8 py-3 md:px-10 md:py-4
+              rounded-full text-lg font-bold shadow-xl hover:scale-105 hover:from-green-500 hover:to-green-700 transition">
+      Mulai Belanja Sekarang!
+    </a>
+  </div>
+</section>
+
+<!-- PROMO SECTION -->
+<section id="promo" class="py-20 px-6 bg-gradient-to-r from-green-50 to-green-100 dark:from-gray-800 dark:to-gray-900 fade-section">
+  <div class="max-w-6xl mx-auto text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-green-700 dark:text-green-400">
+      Promo & Penawaran Spesial
+    </h2>
+    <p class="text-gray-700 dark:text-gray-300 text-lg mt-3 max-w-2xl mx-auto">
+      Nikmati berbagai promo menarik setiap hari untuk kebutuhan belanja Anda.
+    </p>
+  </div>
+
+  <!-- Promo Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+    <!-- Promo 1 -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 fade-section">
+      <img src="https://images.unsplash.com/photo-1685640206182-c51b8aa9b686?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+           class="w-full h-48 object-cover rounded-xl mb-4" alt="promo diskon">
+      <h3 class="text-xl font-bold text-green-700 dark:text-green-400">Diskon 30% Produk Sembako</h3>
+      <p class="text-gray-600 dark:text-gray-300 mt-2">
+        Dapatkan harga spesial untuk beras, minyak goreng, telur, dan kebutuhan pokok lainnya.
+      </p>
+      <a href="https://wa.me/628886528328" 
+         class="inline-block mt-4 bg-green-600 text-white px-4 py-2 rounded-full shadow hover:bg-green-700 transition font-semibold">
+        Klaim Promo via WhatsApp </a> 
+    </div>
+
+    <!-- Promo 2 -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 fade-section">
+      <img src="https://plus.unsplash.com/premium_photo-1742516057775-ea382d4303bf?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+           class="w-full h-48 object-cover rounded-xl mb-4" alt="promo buah">
+      <h3 class="text-xl font-bold text-green-700 dark:text-green-400">Buah Segar Harga Khusus</h3>
+      <p class="text-gray-600 dark:text-gray-300 mt-2">
+        Promo buah segar setiap hari! Apel, jeruk, anggur, dan lainnya dengan harga hemat.
+      </p>
+      <a href="https://wa.me/628886528328" 
+         class="inline-block mt-4 bg-green-600 text-white px-4 py-2 rounded-full shadow hover:bg-green-700 transition font-semibold">
+        Pesan Sekarang
+      </a>
+    </div>
+
+    <!-- Promo 3 -->
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 fade-section">
+      <img src="https://images.unsplash.com/photo-1768464705938-1d43e07023cf?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+           class="w-full h-48 object-cover rounded-xl mb-4" alt="promo laundry">
+      <h3 class="text-xl font-bold text-green-700 dark:text-green-400">Promo Minuman & Snack</h3>
+      <p class="text-gray-600 dark:text-gray-300 mt-2">
+        Beli 2 gratis 1 untuk produk minuman ringan dan snack tertentu setiap akhir pekan.
+      </p>
+      <a href="https://wa.me/628886528328" 
+         class="inline-block mt-4 bg-green-600 text-white px-4 py-2 rounded-full shadow hover:bg-green-700 transition font-semibold">
+        Chat Admin
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- VALUE SECTION -->
+<section class="py-16 px-4 bg-white dark:bg-gray-900 fade-in">
+  <div class="max-w-5xl mx-auto text-center mb-12">
+    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100">
+      Mengapa Memilih <span class="text-green-600 dark:text-green-400">PENI ASRI SWALAYAN?</span>
+    </h2>
+    <p class="text-gray-600 dark:text-gray-300 text-base md:text-lg max-w-xl mx-auto">
+      Dengan PENI ASRI, kamu bisa belanja dari rumah, cek stok real-time, dan menikmati harga transparan.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+    
+    <div class="bg-green-50 dark:bg-gray-800 p-8 rounded-2xl shadow-lg text-center fade-in">
+      <svg class="w-12 h-12 mb-4 text-green-500" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7c0 6 8 10 8 10z"/></svg>
+      <h3 class="text-xl font-bold mb-2">Belanja dari Rumah</h3>
+      <p class="text-gray-600 dark:text-gray-300">Tak perlu ke toko, cukup pesan online, pesananmu langsung diantar.</p>
+    </div>
+
+    <div class="bg-green-50 dark:bg-gray-800 p-8 rounded-2xl shadow-lg text-center fade-in">
+      <svg class="w-12 h-12 mb-4 text-green-500" fill="none" stroke="currentColor"><circle cx="12" cy="7" r="4"/><path d="M9 17v-2a4 4 0 0 1 8 0v2"/></svg>
+      <h3 class="text-xl font-bold mb-2">Stok Real-time</h3>
+      <p class="text-gray-600 dark:text-gray-300">Cek ketersediaan barang sebelum belanja.</p>
+    </div>
+
+    <div class="bg-green-50 dark:bg-gray-800 p-8 rounded-2xl shadow-lg text-center fade-in">
+      <svg class="w-12 h-12 mb-4 text-green-500" fill="none" stroke="currentColor"><circle cx="12" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-3-3.87"/></svg>
+      <h3 class="text-xl font-bold mb-2">Harga Transparan</h3>
+      <p class="text-gray-600 dark:text-gray-300">Harga jujur tanpa kejutan di meja kasir.</p>
+    </div>
+
+  </div>
+</section>
+<section id="tentang-kami" class="py-20 px-6 bg-white dark:bg-gray-900 fade-section">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+
+    <!-- Gambar -->
+    <div class="rounded-2xl overflow-hidden shadow-xl">
+      <img 
+        src="https://images.unsplash.com/photo-1584771145729-0bd9fda6529b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+        alt="Toko Swalayan"
+        class="w-full h-80 object-cover">
+    </div>
+
+    <!-- Teks -->
+    <div>
+      <h3 class="text-3xl font-bold mb-4 text-green-700 dark:text-green-400">
+        Tentang PENI ASRI Swalayan
+      </h3>
+
+      <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+        PENI ASRI Swalayan merupakan toko swalayan modern yang hadir untuk memenuhi
+        kebutuhan harian keluarga Indonesia dengan cara yang lebih mudah, cepat, dan nyaman.
+      </p>
+
+      <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+        Kami menyediakan berbagai produk kebutuhan rumah tangga mulai dari bahan makanan segar,
+        kebutuhan dapur, peralatan kebersihan, hingga produk perawatan tubuh dengan harga yang
+        jujur dan transparan.
+      </p>
+
+      <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+        Dengan dukungan layanan pemesanan cepat via WhatsApp,
+        kami berkomitmen memberikan pengalaman belanja yang modern, praktis,
+        dan efisien agar Anda tidak perlu mengantre atau membuang waktu.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- BENEFIT & TESTIMONI -->
+<section class="py-20 px-6 bg-gradient-to-br from-green-50 to-green-100 dark:from-gray-800 dark:to-gray-900 fade-in">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+
+    <div class="fade-in">
+      <h3 class="text-2xl font-bold mb-6 text-green-700 dark:text-green-400">
+        Keunggulan PENI ASRI SWALAYAN
+      </h3>
+
+      <ul class="space-y-4 text-lg text-gray-700 dark:text-gray-300">
+        <li class="flex items-start">
+          <span class="mr-3 text-green-600 dark:text-green-400 text-2xl">✔</span>
+          Belanja online tanpa mengantri
+        </li>
+
+        <li class="flex items-start">
+          <span class="mr-3 text-green-600 dark:text-green-400 text-2xl">✔</span>
+          Stok real-time & pengiriman cepat
+        </li>
+
+        <li class="flex items-start">
+          <span class="mr-3 text-green-600 dark:text-green-400 text-2xl">✔</span>
+          Harga transparan tanpa kejutan
+        </li>
+
+        <li class="flex items-start">
+          <span class="mr-3 text-green-600 dark:text-green-400 text-2xl">✔</span>
+          Hemat waktu dan nyaman
+        </li>
+      </ul>
+    </div>
+
+    <div class="space-y-6">
+
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 flex items-center gap-4 fade-in">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg"
+             class="w-16 h-16 rounded-full border-2 border-green-500" alt="avatar"/>
+        <div>
+          <p class="font-semibold">Budi Santoso</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">"Belanja hemat waktu tanpa antri."</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 flex items-center gap-4 fade-in">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg"
+             class="w-16 h-16 rounded-full border-2 border-green-500" alt="avatar"/>
+        <div>
+          <p class="font-semibold">Siti Rahma</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">"Stok real-time membuat belanja cepat."</p>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 flex items-center gap-4 fade-in">
+        <img src="https://randomuser.me/api/portraits/men/22.jpg"
+             class="w-16 h-16 rounded-full border-2 border-green-500" alt="avatar"/>
+        <div>
+          <p class="font-semibold">Rohmat Haaland</p>
+          <p class="text-sm text-gray-600 dark:text-gray-400">"Belanja lebih efisien dan menyenangkan."</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="py-16 px-4 text-center bg-gradient-to-r 
+                from-green-400 to-green-600 
+                dark:from-green-700 dark:to-green-900 fade-in">
+
+  <h2 class="text-3xl md:text-4xl font-extrabold text-white drop-shadow mb-6">
+    Siap Belanja Lebih Mudah?
+  </h2>
+
+  <a href="#daftar"
+     class="inline-block bg-white text-green-700 dark:text-green-900 font-bold 
+            px-8 md:px-12 py-3 md:py-4 rounded-full shadow-lg
+            hover:bg-gray-100 dark:hover:bg-gray-200
+            hover:scale-105 transition mb-4">
+    Mulai Belanja Sekarang!
+  </a>
+
+  <div class="mt-4">
+    <a href="#info"
+       class="inline-block bg-green-100 dark:bg-green-300 text-green-800 dark:text-green-900 
+              px-8 md:px-12 py-3 md:py-4 rounded-full font-semibold shadow
+              hover:bg-green-200 dark:hover:bg-green-400
+              transition">
+      Dapatkan Info Lengkap
+    </a>
+  </div>
+
+</section>
+
+<!-- MAP + ABOUT -->
+<section id="info" class="py-20 px-6 bg-white dark:bg-gray-900 fade-in">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+
+    <div class="rounded-2xl overflow-hidden shadow-xl bg-gray-200 dark:bg-gray-800 fade-in">
+      <iframe 
+        src="https://www.google.com/maps/embed/v1/place?q=JL.%20Anggajaya%20II%2C%20No.%2046%20A%2C%20Yogyakarta&key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8"
+        width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy">
+      </iframe>
+    </div>
+
+    <div class="fade-in">
+      <h3 class="text-3xl font-bold mb-4 text-green-700 dark:text-green-400">
+        Alamat Toko
+      </h3>
+
+      <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+        JL. Anggajaya II, No. 46 A, Yogyakarta, Condong Catur,
+        Depok, Sleman, Yogyakarta 55281.
+      </p>
+
+      <h3 class="text-3xl font-bold mb-4 text-green-700 dark:text-green-400">
+  Hubungi Kami
+</h3>
+
+<p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+  Butuh bantuan atau ingin melakukan pemesanan? Tim PENI ASRI Swalayan siap
+  melayani Anda dengan cepat dan ramah melalui WhatsApp.
+</p>
+
+<div class="text-gray-700 dark:text-gray-300 space-y-2 text-lg">
+  <p><strong>Alamat:</strong> JL. Anggajaya II, No. 46 A, Yogyakarta</p>
+  <p><strong>WhatsApp:</strong> <a href="https://wa.me/6281234567890" class="text-green-600 dark:text-green-400 underline">0812-3456-7890</a></p>
+  <p><strong>Jam Operasional:</strong> 07.00 – 22.00 WIB</p>
+  <p><strong>Email:</strong> info@peniasri.com</p>
+</div>
+
+<a href="https://wa.me/6281234567890"
+   class="inline-block mt-6 bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-full font-semibold shadow-lg transition">
+  Chat via WhatsApp
+</a>
+
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-10 text-center bg-gray-100 dark:bg-gray-800 border-t dark:border-gray-700 fade-in">
+
+  <div class="flex justify-center space-x-6 mb-6">
+
+    <a href="#" class="text-gray-600 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition">
+      <svg class="w-6 h-6" fill="currentColor"><path d="M24 4.56v14.91a2.53 2.53 0 0 1-2.53 2.53H2.53..." /></svg>
+    </a>
+
+    <a href="#" class="text-gray-600 dark:text-gray-300 hover:text-green-600 dark:hover:text-green-400 transition">
+      <svg class="w-6 h-6" fill="currentColor"><path d="M24 4.56v14.91a2.53 2.53 0..." /></svg>
+    </a>
+
+  </div>
+
+  <p class="text-gray-600 dark:text-gray-300 text-sm md:text-base">
+    &copy; 2025 PENI ASRI SWALAYAN. dimse. All rights reserved.
+  </p>
+</footer>
+
+<!-- MOBILE MENU SCRIPT -->
+<script>
+  document.getElementById("menu-toggle").addEventListener("click", () => {
+    document.getElementById("mobile-menu").classList.toggle("hidden");
+  });
+</script>
+
+<!-- FADE-IN ON SCROLL -->
+<script>
+  const faders = document.querySelectorAll('.fade-in');
+  const appearOptions = { threshold: 0.15 };
+
+  const appearOnScroll = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    });
+  }, appearOptions);
+
+  faders.forEach(fader => appearOnScroll.observe(fader));
+</script>
+
+<!-- HERO SLIDER SUPER SMOOTH -->
+<script>
+  const sliderImages = [
+    "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=2000&q=80",
+    "https://images.unsplash.com/photo-1628102491629-778571d893a3?auto=format&fit=crop&w=2000&q=80",
+    "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=2000&q=80",
+    "https://images.unsplash.com/photo-1534723452862-4c874018d66d?auto=format&fit=crop&w=2000&q=80",
+    "https://images.unsplash.com/photo-1521566652839-697aa473761a?auto=format&fit=crop&w=2000&q=80"
+  ];
+
+  sliderImages.forEach(src => { const img = new Image(); img.src = src; });
+
+  const imgA = document.getElementById("slider-img-1");
+  const imgB = document.getElementById("slider-img-2");
+
+  let current = 0;
+  let showA = true;
+
+  imgA.src = sliderImages[0];
+  imgB.src = sliderImages[1];
+
+  imgA.classList.add("translate-x-0");
+  imgB.classList.add("translate-x-full");
+
+  function runSlider() {
+  const next = (current + 1) % sliderImages.length;
+
+  if (showA) {
+    imgB.src = sliderImages[next];
+
+    imgB.classList.remove("translate-x-full");
+    imgB.classList.add("translate-x-0");
+
+    imgA.classList.remove("translate-x-0");
+    imgA.classList.add("-translate-x-full");
+
+    setTimeout(() => {
+      imgA.classList.remove("-translate-x-full");
+      imgA.classList.add("translate-x-full");
+    }, 700);
+
+  } else {
+    imgA.src = sliderImages[next];
+
+    imgA.classList.remove("translate-x-full");
+    imgA.classList.add("translate-x-0");
+
+    imgB.classList.remove("translate-x-full");
+    imgB.classList.add("translate-x-0");
+
+    setTimeout(() => {
+      imgB.classList.remove("-translate-x-full");
+      imgB.classList.add("translate-x-full");
+    }, 700);
+  }
+
+  current = next;
+  showA = !showA;
+}
+
+setInterval(runSlider, 5000);
+</script>
+
+
+</body>
+</html>
